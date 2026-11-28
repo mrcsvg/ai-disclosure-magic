@@ -23,11 +23,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
         include:
-          # Python 3.8 (piso declarado em requires-python) não está disponível no ubuntu-24.04.
+          # Python 3.8 e 3.9 (fim de vida, mas ainda em requires-python) não existem
+          # nas imagens mais novas do ubuntu-latest.
           - os: ubuntu-22.04
             python-version: "3.8"
+          - os: ubuntu-22.04
+            python-version: "3.9"
           - os: windows-latest
             python-version: "3.12"
           - os: macos-latest
