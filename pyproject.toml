@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-disclosure-magic"
+dynamic = ["version"]
+description = "Magics para Jupyter/IPython que sinalizam código e texto gerados por IA e resumem o uso de IA no notebook."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Marcus Garcia" }]
+keywords = ["jupyter", "ipython", "magic", "ai", "disclosure", "notebook", "llm", "transparency"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: IPython",
+    "Framework :: Jupyter",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["ipython>=7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5", "nbformat>=5", "nbclient>=0.5", "ipykernel>=6"]
+
+[project.urls]
+Homepage = "https://github.com/mrcsvg/ai-disclosure-magic"
+Source = "https://github.com/mrcsvg/ai-disclosure-magic"
+Issues = "https://github.com/mrcsvg/ai-disclosure-magic/issues"
+Changelog = "https://github.com/mrcsvg/ai-disclosure-magic/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/ai_disclosure_magic/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_disclosure_magic"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # caracteres ambíguos: textos em português e emojis
